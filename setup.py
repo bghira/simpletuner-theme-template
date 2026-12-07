@@ -15,7 +15,7 @@ setup(
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     package_data={
-        "simpletuner_theme_template": ["*.yaml", "*.css", "*.json"],
+        "simpletuner_theme_template": ["*.yaml", "*.css", "*.json", "assets/images/*", "assets/sounds/*"],
     },
     python_requires=">=3.10",
     install_requires=["pyyaml>=5.0"],

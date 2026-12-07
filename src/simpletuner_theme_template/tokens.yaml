@@ -370,17 +370,42 @@ assets:
 # Custom CSS rules (appended after :root variables)
 # Use this for theme-specific styling beyond color overrides
 custom_css: |
-  /* Fennec sidebar background - moved down 2rem to show fox ears */
   .sidebar {
+    --fennec-image-top: -7rem;
+    /* At 110% scale, the bookmark starts 1.136 sidebar widths into the image. */
+    --fennec-bookmark-top: calc(var(--layout-sidebar-width) * 1.136 + var(--fennec-image-top));
     background-image: var(--asset-sidebar-bg);
     background-color: var(--colors-dark-sidebar);
     background-size: 110% auto;
     background-repeat: no-repeat;
-    background-position: center -7rem;
+    background-position: center var(--fennec-image-top);
   }
 
-  /* Push nav content down to match */
-  .nav-section {
+  .sidebar .sidebar-header {
+    min-height: calc(var(--fennec-bookmark-top) - 1.75rem);
+    border-bottom: 0;
+  }
+
+  .sidebar .sidebar-nav {
+    padding-top: 0;
+  }
+
+  .sidebar .nav-section:first-child > .nav-section-title {
+    margin-bottom: 1rem !important;
+  }
+
+  .sidebar .sidebar-search {
+    margin-inline: .75rem;
+  }
+
+  .sidebar .search-input {
+    background-color: rgba(255, 248, 240, 0.55);
+    border-color: rgba(67, 43, 28, 0.38);
+    color: #1a1a2e;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+  }
+
+  .nav-section-bottom {
     padding-top: 2rem;
   }
 
@@ -391,8 +416,7 @@ custom_css: |
 
   /* Nav menu text - darker color with shadows for visibility */
   .tab-btn,
-  .nav-section-title,
-  .search-input {
+  .nav-section-title {
     color: #1a1a2e;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
   }
@@ -404,7 +428,7 @@ custom_css: |
                  0 2px 6px rgba(255, 255, 255, 0.3);
   }
 
-  .search-input::placeholder {
+  .sidebar .search-input::placeholder {
     color: #2a2a3e;
   }
 
