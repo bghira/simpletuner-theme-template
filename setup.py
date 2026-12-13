@@ -5,7 +5,7 @@ here = Path(__file__).parent.resolve()
 
 setup(
     name="simpletuner-theme-template",
-    version="0.2.0",
+    version="0.2.1",
     author="Your Name",
     author_email="your.email@example.com",
     description="A theme template for SimpleTuner WebUI",

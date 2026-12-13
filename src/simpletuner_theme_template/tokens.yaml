@@ -371,86 +371,182 @@ assets:
 # Use this for theme-specific styling beyond color overrides
 custom_css: |
   .sidebar {
-    --fennec-image-top: -7rem;
-    /* At 110% scale, the bookmark starts 1.136 sidebar widths into the image. */
-    --fennec-bookmark-top: calc(var(--layout-sidebar-width) * 1.136 + var(--fennec-image-top));
-    background-image: var(--asset-sidebar-bg);
-    background-color: var(--colors-dark-sidebar);
-    background-size: 110% auto;
-    background-repeat: no-repeat;
-    background-position: center var(--fennec-image-top);
+    --fennec-ink: #322013;
+    --fennec-paper-top: 13rem;
+    --fennec-width: calc(var(--layout-sidebar-width) * 1.15);
+    /* The paper starts 658px down the 639px wide illustration, slightly left of centre. */
+    background: var(--colors-dark-sidebar) var(--asset-sidebar-bg) no-repeat;
+    background-size: var(--fennec-width) auto;
+    background-position: 40% calc(var(--fennec-paper-top) - var(--fennec-width) * 658 / 639);
   }
 
   .sidebar .sidebar-header {
-    min-height: calc(var(--fennec-bookmark-top) - 1.75rem);
+    min-height: calc(var(--fennec-paper-top) + .5rem);
     border-bottom: 0;
   }
 
+  .sidebar .sidebar-header h1 {
+    width: fit-content;
+    margin-inline: auto;
+    padding: .375rem .875rem;
+    border-radius: var(--border-radius-full);
+    background: rgba(40, 25, 15, .92);
+    color: var(--colors-text-primary);
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .sidebar .sidebar-version {
+    display: none;
+  }
+
+  /* Keep the bookmark and its scroll area together on short screens. */
+  @media (max-height: 38rem) {
+    .sidebar {
+      --fennec-paper-top: 4rem;
+    }
+
+    .sidebar .sidebar-header {
+      background: var(--colors-dark-sidebar);
+    }
+  }
+
   .sidebar .sidebar-nav {
-    padding-top: 0;
+    margin-inline: .25rem;
+    padding: .75rem .5rem 1rem;
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+    background: rgba(255, 239, 207, .7);
   }
 
-  .sidebar .nav-section:first-child > .nav-section-title {
-    margin-bottom: 1rem !important;
+  .sidebar .nav-section-bottom {
+    border-color: rgba(67, 43, 28, .3);
   }
 
-  .sidebar .sidebar-search {
-    margin-inline: .75rem;
+  .sidebar .nav-section-title {
+    color: #4b301b;
+    font-weight: 700;
+    letter-spacing: .09em;
   }
 
   .sidebar .search-input {
-    background-color: rgba(255, 248, 240, 0.55);
-    border-color: rgba(67, 43, 28, 0.38);
-    color: #1a1a2e;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+    background: var(--colors-text-primary);
+    border-color: rgba(67, 43, 28, .5);
+    color: var(--fennec-ink);
   }
 
-  .nav-section-bottom {
-    padding-top: 2rem;
+  .sidebar .search-input::placeholder,
+  .sidebar .search-icon,
+  .sidebar .search-clear {
+    color: #684b34;
   }
 
-  /* Hide version text but keep space */
-  .sidebar-version {
-    visibility: hidden;
+  .sidebar .wizard-launch-btn {
+    justify-content: center;
+    background: var(--colors-secondary-gradient);
+    color: var(--fennec-ink);
+    box-shadow: inset 0 0 0 1px rgba(99, 51, 12, .45);
   }
 
-  /* Nav menu text - darker color with shadows for visibility */
-  .tab-btn,
-  .nav-section-title {
-    color: #1a1a2e;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+  .sidebar .tab-btn {
+    color: var(--fennec-ink);
+    border-radius: var(--border-radius-md);
   }
 
-  /* Sidebar header - darker with stronger shadow */
-  .sidebar-header h1 {
-    color: #0a0a14;
-    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.5),
-                 0 2px 6px rgba(255, 255, 255, 0.3);
+  .sidebar .tab-btn:hover {
+    background: rgba(99, 51, 12, .14);
   }
 
-  .sidebar .search-input::placeholder {
-    color: #2a2a3e;
+  .sidebar .tab-btn.active {
+    background: var(--fennec-ink);
+    color: var(--colors-text-primary);
+    font-weight: 700;
   }
 
-  .tab-btn i,
-  .search-input-wrapper i {
-    color: #1a1a2e;
-    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.3));
+  .sidebar .tab-btn.active i {
+    color: var(--colors-indigo-300);
   }
 
-  .tab-btn:hover,
-  .tab-btn:hover i {
-    color: #0f0f1a;
+  .sidebar .tab-btn.active::before {
+    inset: .5rem auto .5rem .375rem;
+    width: .25rem;
+    border-radius: var(--border-radius-full);
+    background: var(--colors-indigo-400);
   }
 
-  .tab-btn.active,
-  .tab-btn.active i {
-    color: #0a0a14;
+  .sidebar :is(.tab-btn, .wizard-launch-btn, .search-input):focus-visible {
+    outline: 2px solid var(--fennec-ink);
+    outline-offset: 2px;
   }
 
-  /* Remove button backgrounds */
-  .tab-btn,
-  .tab-btn:hover,
-  .tab-btn.active {
-    background: transparent;
+  .sidebar .wizard-launch-btn,
+  .cloud-action-bar,
+  #cloud-vast-marketplace {
+    --radius-sm-md: .375rem;
+  }
+
+  /* Vast marketplace */
+  #cloud-vast-marketplace .cloud-card {
+    background: var(--colors-dark-surface);
+    border-color: var(--border-soft);
+    color: var(--text-primary);
+  }
+
+  #cloud-vast-marketplace .cloud-card-header {
+    border-color: var(--border-subtle);
+    padding-block: .5rem !important;
+  }
+
+  #cloud-vast-marketplace :is(.form-control, .form-select) {
+    --glass-bg: var(--field-bg);
+    --glass-border: var(--field-border);
+    --text-soft: var(--text-secondary);
+  }
+
+  #cloud-vast-marketplace .form-select option {
+    background: var(--colors-dark-bg);
+  }
+
+  #cloud-vast-marketplace .btn-primary,
+  .cloud-action-bar .cloud-submit-btn {
+    color: var(--colors-dark-sidebar);
+  }
+
+  /* Give the sticky GPU column the same opaque surface as its row. */
+  #cloud-vast-marketplace .vast-results thead,
+  #cloud-vast-marketplace .vast-results th:first-child {
+    background: var(--colors-dark-bg);
+  }
+
+  #cloud-vast-marketplace .vast-results tbody {
+    background: var(--colors-dark-surface);
+  }
+
+  #cloud-vast-marketplace .vast-results tbody:nth-of-type(even) {
+    background: var(--colors-slate-800);
+  }
+
+  #cloud-vast-marketplace .vast-offer,
+  #cloud-vast-marketplace .vast-offer td:first-child {
+    background: inherit;
+  }
+
+  #cloud-vast-marketplace .vast-results th[aria-sort],
+  #cloud-vast-marketplace .vast-results th button:hover,
+  #cloud-vast-marketplace .vast-offer:hover,
+  #cloud-vast-marketplace .vast-results tbody.vast-selected {
+    background: color-mix(in srgb, var(--accent-purple) 15%, var(--colors-dark-surface));
+  }
+
+  #cloud-vast-marketplace .vast-results th[aria-sort] {
+    box-shadow: inset 0 -2px var(--accent-purple);
+    color: var(--colors-indigo-300);
+  }
+
+  #cloud-vast-marketplace .vast-selected,
+  #cloud-vast-marketplace .vast-selected .vast-offer td:first-child {
+    box-shadow: inset 3px 0 var(--accent-purple);
+  }
+
+  #cloud-vast-marketplace .vast-speed i,
+  #cloud-vast-marketplace .vast-network button[aria-pressed="true"] {
+    color: var(--colors-indigo-300);
   }

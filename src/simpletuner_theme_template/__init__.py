@@ -7,7 +7,7 @@ Themes are discovered via Python entry_points and loaded dynamically.
 from pathlib import Path
 from typing import Dict
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 THEME_DIR = Path(__file__).parent
 
