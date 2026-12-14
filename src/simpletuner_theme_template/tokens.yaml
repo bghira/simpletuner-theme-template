@@ -189,9 +189,9 @@ colors:
 
   # Component specific: Event dock
   event:
-    dock-bg: "rgba(15, 18, 26, 0.96)"
-    dock-border: "rgba(148, 163, 184, 0.18)"
-    list-bg: "rgba(12, 14, 22, 0.65)"
+    dock-bg: "var(--colors-dark-sidebar)"
+    dock-border: "var(--colors-surface-panel-border)"
+    list-bg: "var(--colors-surface-field)"
 
   # Component specific: Onboarding
   onboarding:
@@ -327,7 +327,7 @@ shadows:
   tooltip: "0 8px 16px rgba(0, 0, 0, 0.35)"
 
   # Component specific
-  event-dock: "0 -18px 40px rgba(2, 6, 23, 0.35)"
+  event-dock: "0 -18px 40px rgba(26, 22, 18, 0.35)"
   training-pill: "0 10px 24px rgba(2, 6, 23, 0.35)"
   modal: "0 24px 48px rgba(2, 6, 23, 0.55)"
 
@@ -477,76 +477,6 @@ custom_css: |
     outline-offset: 2px;
   }
 
-  .sidebar .wizard-launch-btn,
-  .cloud-action-bar,
-  #cloud-vast-marketplace {
-    --radius-sm-md: .375rem;
-  }
-
-  /* Vast marketplace */
-  #cloud-vast-marketplace .cloud-card {
-    background: var(--colors-dark-surface);
-    border-color: var(--border-soft);
-    color: var(--text-primary);
-  }
-
-  #cloud-vast-marketplace .cloud-card-header {
-    border-color: var(--border-subtle);
-    padding-block: .5rem !important;
-  }
-
-  #cloud-vast-marketplace :is(.form-control, .form-select) {
-    --glass-bg: var(--field-bg);
-    --glass-border: var(--field-border);
-    --text-soft: var(--text-secondary);
-  }
-
-  #cloud-vast-marketplace .form-select option {
-    background: var(--colors-dark-bg);
-  }
-
-  #cloud-vast-marketplace .btn-primary,
-  .cloud-action-bar .cloud-submit-btn {
+  #cloud-tab-content :is(.btn-primary, .step-badge, .step-number, .onboarding-icon, .hero-icon, .vast-search-header > i) {
     color: var(--colors-dark-sidebar);
-  }
-
-  /* Give the sticky GPU column the same opaque surface as its row. */
-  #cloud-vast-marketplace .vast-results thead,
-  #cloud-vast-marketplace .vast-results th:first-child {
-    background: var(--colors-dark-bg);
-  }
-
-  #cloud-vast-marketplace .vast-results tbody {
-    background: var(--colors-dark-surface);
-  }
-
-  #cloud-vast-marketplace .vast-results tbody:nth-of-type(even) {
-    background: var(--colors-slate-800);
-  }
-
-  #cloud-vast-marketplace .vast-offer,
-  #cloud-vast-marketplace .vast-offer td:first-child {
-    background: inherit;
-  }
-
-  #cloud-vast-marketplace .vast-results th[aria-sort],
-  #cloud-vast-marketplace .vast-results th button:hover,
-  #cloud-vast-marketplace .vast-offer:hover,
-  #cloud-vast-marketplace .vast-results tbody.vast-selected {
-    background: color-mix(in srgb, var(--accent-purple) 15%, var(--colors-dark-surface));
-  }
-
-  #cloud-vast-marketplace .vast-results th[aria-sort] {
-    box-shadow: inset 0 -2px var(--accent-purple);
-    color: var(--colors-indigo-300);
-  }
-
-  #cloud-vast-marketplace .vast-selected,
-  #cloud-vast-marketplace .vast-selected .vast-offer td:first-child {
-    box-shadow: inset 3px 0 var(--accent-purple);
-  }
-
-  #cloud-vast-marketplace .vast-speed i,
-  #cloud-vast-marketplace .vast-network button[aria-pressed="true"] {
-    color: var(--colors-indigo-300);
   }
